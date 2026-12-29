@@ -48,7 +48,7 @@ python scheduler_bench.py run --agent oracle    # grid-search solver: must be 1.
 python scheduler_bench.py test                  # unittest suite
 ```
 
-Browser demo: <https://sivadheeraj5356.github.io/vela-scheduler-bench/> - the same
+Browser demo: <https://vela-scheduler-bench.sivadheeraj5356.workers.dev/> - the same
 grader ported to JavaScript, verified case-for-case against the Python
 runner on all six scenarios.
 
