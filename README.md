@@ -1,13 +1,18 @@
-# vela-scheduler-bench
+# Vela Scheduler Bench
 
-A small, verifiable eval environment for scheduling agents - built as a work
-sample for teams building agentic scheduling (like Vela).
+Evaluate scheduling agents against a deterministic verifier and two reference policies.
 
-Scheduling looks easy in a demo and breaks in production on exactly three
-things: timezone math, multi-party constraints, and reschedules. This bench
-pins all three down with staged graders. The agent proposes a slot; the
-grader checks it against every participant's real calendar. No self-reported
-wins.
+[Launch interactive demo](https://vela-scheduler-bench.sivadheeraj5356.workers.dev/) · [First steps](#first-steps) · [Contributing](#contributing)
+
+## First steps
+
+### Establish reference scores
+
+Run `python scheduler_bench.py run --agent greedy` and `python scheduler_bench.py run --agent oracle` on the same tasks.
+
+### Check new constraints
+
+Run `python scheduler_bench.py test`. Include a feasible schedule and a negative example for every new rule.
 
 ## Scenarios
 
@@ -55,3 +60,11 @@ Reference numbers:
 
 To plug in a real agent, pass any callable `scenario -> {start_utc, end_utc}`
 to `run()`. The grader does the rest.
+
+## Publish the demo
+
+Use `npx wrangler deploy --keep-vars` from an authorized Cloudflare account. The [deployment configuration](wrangler.jsonc) limits the published files to the interactive demo.
+
+## Contributing
+
+Include a minimal reproduction, expected behavior and the checks you ran. Use synthetic inputs and remove credentials from examples. For changes to the workflow above, show the result before and after the change.

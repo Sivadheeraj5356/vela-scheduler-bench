@@ -12,11 +12,16 @@ table{border-collapse:collapse;width:100%;font-size:.88rem}
 td,th{border:1px solid #e3e5e8;padding:.3rem .5rem;text-align:left;vertical-align:top}
 .fail{color:#b3261e}.pass{color:#137333}
 .muted{color:#5f6368;font-size:.85rem}
+
+select,button{max-width:100%;min-height:44px}
+.card{overflow-x:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{display:block;overflow:auto}
 </style></head><body>
 <h1>Scheduler Bench</h1>
 <p class="muted">A small, verifiable eval environment for scheduling agents. Six scenarios over the week of Mon Nov 2, 2026 (US DST has ended): two-party timezone pairs, a three-zone panel, a reschedule, a hard no-Friday rule, and a soft morning preference. An agent proposes a UTC slot; the grader checks it against every participant's real calendar and returns a staged 0-1 reward: 0.2 well-formed and correct duration, 0.6 every required participant free, 0.2 soft preferences. Hard constraints (the scheduling week, banned weekdays) are a gate: a violation scores 0. Timezone conversion was applied when this data was generated, so grading here is pure interval math and matches the Python runner case for case.</p>
 <div>
-<select id="scn"></select>
+<select id="scn" aria-label="Scenario"></select>
 <button id="runGreedy">Run greedy (naive bar)</button>
 <button id="runOracle" class="ghost">Run grid oracle</button>
 </div>
